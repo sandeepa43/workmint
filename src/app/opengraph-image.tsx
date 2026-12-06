@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "workmint. Free professional tools.";
+export const alt = "kitlume. Free professional tools.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,7 +17,7 @@ const Image = () =>
         padding: "72px",
       }}
     >
-      <div style={{ fontSize: 36, fontWeight: 800, color: "#635BDB" }}>workmint.</div>
+      <div style={{ fontSize: 36, fontWeight: 800, color: "#635BDB" }}>kitlume.</div>
       <div style={{ fontSize: 68, fontWeight: 800, color: "#171A2B", lineHeight: 1.05, letterSpacing: -2 }}>
         Your next big move starts here.
       </div>

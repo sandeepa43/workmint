@@ -33,7 +33,7 @@ const Page = () => (
         ]}
       />
       <p className="mt-6 leading-7 text-moss">
-        WorkMint can print this in INR, USD, EUR, or GBP. The PDF has no watermark. It does not file anything, and it does not tell you whether you should be registered.
+        Kitlume can print this in INR, USD, EUR, or GBP. The PDF has no watermark. It does not file anything, and it does not tell you whether you should be registered.
       </p>
       <NextLinks
         links={[

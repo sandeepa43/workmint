@@ -24,7 +24,7 @@ export const ProfileEditor = () => {
   if (!hydrated) return <p className="px-6 py-16 text-moss">Opening your profile…</p>;
 
   const handleExport = () => {
-    downloadText(`${slugify(profile.fullName || "workmint-profile")}.json`, JSON.stringify(profile, null, 2), "application/json");
+    downloadText(`${slugify(profile.fullName || "kitlume-profile")}.json`, JSON.stringify(profile, null, 2), "application/json");
   };
 
   const handleImport = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -34,7 +34,7 @@ export const ProfileEditor = () => {
     try {
       const parsed = profileSchema.safeParse(JSON.parse(await file.text()));
       if (!parsed.success) {
-        setMessage("That file is not a WorkMint profile.");
+        setMessage("That file is not a Kitlume profile.");
         return;
       }
       setProfile(parsed.data);

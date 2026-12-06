@@ -14,6 +14,6 @@ export const useInvoiceStore = create<InvoiceState>()(
       invoice: emptyInvoice(),
       setInvoice: (invoice) => set({ invoice }),
     }),
-    { name: "workmint-invoice", storage: browserStorage, skipHydration: true, version: 1 },
+    { name: "kitlume-invoice", storage: browserStorage, skipHydration: true, version: 1 },
   ),
 );

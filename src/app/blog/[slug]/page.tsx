@@ -56,7 +56,7 @@ const Page = async ({ params }: { params: Promise<Params> }) => {
       <JsonLd data={articleSchema(post.title, post.description, path, post.date)} />
       <Breadcrumbs items={crumbs} />
       <p className="mt-6 text-sm text-moss">
-        {post.date} · {post.minutes} min · WorkMint
+        {post.date} · {post.minutes} min · Kitlume
       </p>
       <h1 className="mt-3 font-display text-4xl leading-tight font-extrabold tracking-tight text-ink sm:text-5xl">{post.title}</h1>
       <p className="mt-4 text-lg leading-8 text-moss">{post.description}</p>

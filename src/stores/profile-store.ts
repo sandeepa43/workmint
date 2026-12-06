@@ -20,6 +20,6 @@ export const useProfileStore = create<ProfileState>()(
       loadDemo: () => set({ profile: demoProfile, customized: false }),
       startBlank: () => set({ profile: emptyProfile(), customized: true }),
     }),
-    { name: "workmint-profile", storage: browserStorage, skipHydration: true, version: 1 },
+    { name: "kitlume-profile", storage: browserStorage, skipHydration: true, version: 1 },
   ),
 );

@@ -14,15 +14,15 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "workmint. — Your next big move starts here",
-    template: "%s · workmint",
+    default: "kitlume. — Your next big move starts here",
+    template: "%s · kitlume",
   },
   description: site.description,
-  applicationName: "WorkMint",
+  applicationName: "Kitlume",
   openGraph: {
-    title: "workmint. — Your next big move starts here",
+    title: "kitlume. — Your next big move starts here",
     description: site.description,
-    siteName: "WorkMint",
+    siteName: "Kitlume",
     type: "website",
   },
 };

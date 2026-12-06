@@ -48,7 +48,7 @@ export const guides = {
       { name: "Download a text PDF", text: "Pick Classic, Modern, or Compact, then use Download PDF and choose Save as PDF. If you can select a sentence, the file is not a screenshot." },
     ],
     faqs: [
-      { question: "What is an ATS-friendly resume?", answer: "A resume an applicant tracking system can parse as text. WorkMint uses one column, ordinary headings, and no tables, icons, or skill bars." },
+      { question: "What is an ATS-friendly resume?", answer: "A resume an applicant tracking system can parse as text. Kitlume uses one column, ordinary headings, and no tables, icons, or skill bars." },
       { question: "Can I download my resume for free?", answer: "Yes. The PDF comes from your browser’s print dialog. This version has no account, no watermark, and no charge after you finish." },
       { question: "Will this score get me an interview?", answer: "No. The builder makes a readable file. The ATS checker only measures overlap with a job description you paste. A person still decides." },
       { question: "Can I upload a resume I already have?", answer: "Yes. Upload a PDF, DOCX, or TXT file, or import a LinkedIn profile export. Both are read in the browser. A scanned image has no text to copy." },
@@ -76,7 +76,7 @@ export const guides = {
     ],
     faqs: [
       { question: "Do I need a cover letter?", answer: "Only when the application asks, or when a person will actually read it. A letter that repeats the resume wastes the reader’s time." },
-      { question: "Is the draft written by a remote model?", answer: "No. WorkMint fills a visible template from the facts you entered. You can edit every line." },
+      { question: "Is the draft written by a remote model?", answer: "No. Kitlume fills a visible template from the facts you entered. You can edit every line." },
       { question: "Can I use this without an account?", answer: "Yes. The draft stays in this browser until you copy it or save a PDF." },
     ],
     related: ["/resume-builder", "/cold-email-templates", "/ats-checker"],
@@ -100,7 +100,7 @@ export const guides = {
     faqs: [
       { question: "Is this the same software a company uses?", answer: "No. Companies use different parsers. This check is keyword overlap plus a few structural tests, run in your browser." },
       { question: "Why did a skill I have show as missing?", answer: "The checker looks for the job’s wording. “React.js” does not always match “React”. Use the phrase the posting uses, if it is honest." },
-      { question: "Do you store the job description?", answer: "No. The comparison stays on this page. It is not sent to WorkMint." },
+      { question: "Do you store the job description?", answer: "No. The comparison stays on this page. It is not sent to Kitlume." },
     ],
     related: ["/resume-builder", "/cover-letter-generator", "/job-tracker"],
     index: true,
@@ -193,11 +193,11 @@ export const guides = {
     links: [],
     steps: [
       { name: "Fill the profile first", text: "Projects and roles come from the same profile as the resume. Fix the facts there." },
-      { name: "Pick a theme", text: "Paper, ink, or mint. The file does not depend on WorkMint staying online." },
+      { name: "Pick a theme", text: "Paper, ink, or mint. The file does not depend on Kitlume staying online." },
       { name: "Download the HTML", text: "Host it on GitHub Pages, Netlify, Cloudflare, or your own domain." },
     ],
     faqs: [
-      { question: "Does WorkMint host the site?", answer: "No. You download a file. There is no WorkMint subdomain attached to it." },
+      { question: "Does Kitlume host the site?", answer: "No. You download a file. There is no Kitlume subdomain attached to it." },
       { question: "Will the page include my phone number?", answer: "Only if it is on your profile. Remove anything you do not want on a public page before you download." },
     ],
     related: ["/resume-builder", "/bio-generator", "/email-signature"],

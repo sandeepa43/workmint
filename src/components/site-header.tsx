@@ -21,7 +21,7 @@ export const SiteHeader = () => {
     <header className="no-print sticky top-0 z-40 bg-paper/90 backdrop-blur">
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="text-[22px] font-extrabold tracking-tight text-mint" onClick={handleClose}>
-          workmint.
+          kitlume.
         </Link>
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {links.map((link) => (

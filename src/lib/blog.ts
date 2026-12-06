@@ -63,7 +63,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "WorkMint’s resume builder keeps the layout in a single column for this reason, and the ATS checker only scores overlap with a description you paste. Use both, then read the page aloud. If a sentence would embarrass you in an interview, cut it.",
+        text: "Kitlume’s resume builder keeps the layout in a single column for this reason, and the ATS checker only scores overlap with a description you paste. Use both, then read the page aloud. If a sentence would embarrass you in an interview, cut it.",
       },
     ],
   },
@@ -113,7 +113,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "Download the PDF and file it with the name of the client and the number. WorkMint builds the PDF in your browser and does not store the invoice on a server. That is good for privacy and useless as a backup. The file on your disk is the record.",
+        text: "Download the PDF and file it with the name of the client and the number. Kitlume builds the PDF in your browser and does not store the invoice on a server. That is good for privacy and useless as a backup. The file on your disk is the record.",
       },
     ],
   },
@@ -155,7 +155,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "The cold email tool on WorkMint drafts this shape from your profile. Read it, replace anything that is not true, and send it from your own mail. A template is a starting point, not a voice.",
+        text: "The cold email tool on Kitlume drafts this shape from your profile. Read it, replace anything that is not true, and send it from your own mail. A template is a starting point, not a voice.",
       },
     ],
   },
@@ -203,7 +203,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "WorkMint’s salary calculator is an estimate. It shows a breakdown so you can see the assumption, and it is not advice from a chartered accountant. If an offer is large, odd, or full of components you do not recognise, ask someone who files returns for a living before you resign.",
+        text: "Kitlume’s salary calculator is an estimate. It shows a breakdown so you can see the assumption, and it is not advice from a chartered accountant. If an offer is large, odd, or full of components you do not recognise, ask someone who files returns for a living before you resign.",
       },
     ],
   },

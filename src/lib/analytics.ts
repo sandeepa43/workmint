@@ -21,9 +21,9 @@ export const track = (name: string, detail: Detail = {}) => {
     safe[key] = value;
   }
   const payload = { event: name, ...safe };
-  const store = (window as Window & { workmintEvents?: unknown[] }).workmintEvents ?? [];
+  const store = (window as Window & { kitlumeEvents?: unknown[] }).kitlumeEvents ?? [];
   store.push(payload);
-  (window as Window & { workmintEvents?: unknown[] }).workmintEvents = store;
+  (window as Window & { kitlumeEvents?: unknown[] }).kitlumeEvents = store;
   const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
   if (process.env.NEXT_PUBLIC_GA_ID && gtag) gtag("event", name, safe);
 };

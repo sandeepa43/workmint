@@ -5,7 +5,12 @@ const memory = new Map<string, string>();
 const safeLocalStorage = {
   getItem: (name: string) => {
     if (typeof window === "undefined") return memory.get(name) ?? null;
-    return window.localStorage.getItem(name);
+    const current = window.localStorage.getItem(name);
+    if (current != null || !name.startsWith("kitlume-")) return current;
+    const previous = window.localStorage.getItem(name.replace("kitlume-", "workmint-"));
+    if (previous == null) return null;
+    window.localStorage.setItem(name, previous);
+    return previous;
   },
   setItem: (name: string, value: string) => {
     if (typeof window === "undefined") {

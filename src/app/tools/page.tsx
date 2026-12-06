@@ -11,7 +11,7 @@ const crumbs = [
 
 export const metadata = pageMetadata({
   title: "Free professional tools",
-  description: "Every WorkMint tool: resumes, cover letters, invoices, cold emails, salary estimates, and the pages around them.",
+  description: "Every Kitlume tool: resumes, cover letters, invoices, cold emails, salary estimates, and the pages around them.",
   path: "/tools",
 });
 

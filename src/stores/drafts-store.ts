@@ -98,6 +98,6 @@ export const useDraftsStore = create<DraftState>()(
       setInterviewNote: (id, note) =>
         set((state) => ({ interviewNotes: { ...state.interviewNotes, [id]: note } })),
     }),
-    { name: "workmint-drafts", storage: browserStorage, skipHydration: true, version: 1 },
+    { name: "kitlume-drafts", storage: browserStorage, skipHydration: true, version: 1 },
   ),
 );

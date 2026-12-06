@@ -21,7 +21,7 @@ export const slugify = (value: string) =>
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "") || "workmint";
+    .replace(/(^-|-$)/g, "") || "kitlume";
 
 export const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => {

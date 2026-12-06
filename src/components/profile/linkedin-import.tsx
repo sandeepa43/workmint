@@ -36,7 +36,7 @@ export const useLinkedInReturn = (onApply: (profile: Profile) => void) => {
     url.searchParams.delete("linkedin");
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
     if (flag === "setup") {
-      setNotice("Add LINKEDIN_CLIENT_ID and LINKEDIN_CLIENT_SECRET in workmint/.env.local, register http://localhost:3000/api/linkedin/callback on the LinkedIn app, then restart the dev server.");
+      setNotice("Add LINKEDIN_CLIENT_ID and LINKEDIN_CLIENT_SECRET in .env.local, register http://localhost:3000/api/linkedin/callback on the LinkedIn app, then restart the dev server.");
       return;
     }
     if (flag === "denied") {

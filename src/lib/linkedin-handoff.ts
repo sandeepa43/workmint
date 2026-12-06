@@ -6,10 +6,10 @@ type Handoff = {
   expires: number;
 };
 
-const globalStore = globalThis as typeof globalThis & { __workmintLinkedIn?: Map<string, Handoff> };
+const globalStore = globalThis as typeof globalThis & { __kitlumeLinkedIn?: Map<string, Handoff> };
 
-const handoffs = globalStore.__workmintLinkedIn ?? new Map<string, Handoff>();
-globalStore.__workmintLinkedIn = handoffs;
+const handoffs = globalStore.__kitlumeLinkedIn ?? new Map<string, Handoff>();
+globalStore.__kitlumeLinkedIn = handoffs;
 
 export const saveLinkedInHandoff = (id: string, profile: Profile, note: string) => {
   handoffs.set(id, { profile, note, expires: Date.now() + 10 * 60 * 1000 });

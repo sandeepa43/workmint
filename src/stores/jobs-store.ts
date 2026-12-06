@@ -44,6 +44,6 @@ export const useJobsStore = create<JobsState>()(
         })),
       removeJob: (id) => set((state) => ({ jobs: state.jobs.filter((job) => job.id !== id) })),
     }),
-    { name: "workmint-jobs", storage: browserStorage, skipHydration: true, version: 1 },
+    { name: "kitlume-jobs", storage: browserStorage, skipHydration: true, version: 1 },
   ),
 );
