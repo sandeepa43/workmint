@@ -1,3 +1,4 @@
+import { AdSlot } from "@/components/ads/ad-slot";
 import { Breadcrumbs, JsonLd } from "@/components/seo/blocks";
 import { posts } from "@/lib/blog";
 import { pageMetadata } from "@/lib/metadata";
@@ -34,6 +35,7 @@ const Page = () => (
         </li>
       ))}
     </ul>
+    <AdSlot />
   </div>
 );
 

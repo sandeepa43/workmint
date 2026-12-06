@@ -1,6 +1,6 @@
 "use client";
 
-import { AdSlot, Breadcrumbs, FAQSection, HowToSection, JsonLd } from "@/components/seo/blocks";
+import { Breadcrumbs, FAQSection, HowToSection, JsonLd } from "@/components/seo/blocks";
 import { track } from "@/lib/analytics";
 import type { ToolGuide } from "@/lib/guides";
 import { breadcrumbSchema, faqSchema, howToSchema, webAppSchema } from "@/lib/schema";
@@ -57,7 +57,6 @@ export const ToolShell = ({
         ) : null}
       </header>
       <div className="mt-8">{children}</div>
-      <AdSlot placement="below-tool" />
       <HowToSection title={guide.howTitle} steps={[...guide.steps]} />
       <FAQSection faqs={[...guide.faqs]} />
       <RelatedTools hrefs={[...guide.related]} />

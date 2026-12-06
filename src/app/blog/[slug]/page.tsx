@@ -1,3 +1,4 @@
+import { AdSlot } from "@/components/ads/ad-slot";
 import { Breadcrumbs, JsonLd } from "@/components/seo/blocks";
 import { getPost, postLinks, posts, type Block } from "@/lib/blog";
 import { pageMetadata } from "@/lib/metadata";
@@ -74,6 +75,7 @@ const Page = async ({ params }: { params: Promise<Params> }) => {
           ))}
         </ul>
       ) : null}
+      <AdSlot />
     </article>
   );
 };

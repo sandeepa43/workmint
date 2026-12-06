@@ -1,5 +1,6 @@
 "use client";
 
+import { AdSlot } from "@/components/ads/ad-slot";
 import { filterTools, tools, type Tool } from "@/lib/tools";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -167,6 +168,8 @@ export const HomePage = () => {
           </ul>
         )}
       </section>
+
+      <AdSlot />
 
       <section className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl bg-foam px-5 py-6 sm:flex-row sm:items-center sm:px-8">
         <div>

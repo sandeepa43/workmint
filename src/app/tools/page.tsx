@@ -23,6 +23,7 @@ const Page = () => (
       kicker="Tools"
       title="All the tools"
       lede="Each tool is a public page with its own job. Saved documents stay in your browser and are not separate URLs."
+      advertise
     >
       <div className="grid gap-8">
         {toolsByCategory().map(([category, items]) => (

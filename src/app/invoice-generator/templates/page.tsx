@@ -24,6 +24,7 @@ const Page = () => (
       kicker="Templates"
       title="Invoice templates for different kinds of work"
       lede="A build and a day of advice are not the same line item. Pick the template that matches what you sold."
+      advertise
     >
       <ul className="grid gap-4">
         {invoiceTemplatePages.map((page) => (

@@ -4,7 +4,7 @@ const links = [
   { href: "/tools", label: "Tools" },
   { href: "/about", label: "About" },
   { href: "/privacy-policy", label: "Privacy" },
-  { href: "/privacy-policy#terms", label: "Terms" },
+  { href: "/terms", label: "Terms" },
   { href: "/contact", label: "Contact" },
 ];
 

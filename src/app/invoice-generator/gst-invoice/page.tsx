@@ -22,6 +22,7 @@ const Page = () => (
       kicker="Freelancing"
       title="Add GST only when you actually charge it"
       lede="A tax line is not decoration. If you are not registered, or this supply is not taxable, leave the rate at zero."
+      advertise
     >
       <Notes
         items={[

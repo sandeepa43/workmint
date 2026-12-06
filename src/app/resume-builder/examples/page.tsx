@@ -24,6 +24,7 @@ const Page = () => (
       kicker="Examples"
       title="Resume examples with the reasoning attached"
       lede="These are fictional people with specific work. Copy the structure, not the biography. A page that only changes the job title is not an example."
+      advertise
     >
       <ul className="grid gap-4">
         {resumeExamples.map((page) => (

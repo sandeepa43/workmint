@@ -11,6 +11,7 @@ export const indexablePaths = () => {
     "/about",
     "/contact",
     "/privacy-policy",
+    "/terms",
     ...tools.map((tool) => tool.href),
     ...posts.map((post) => `/blog/${post.slug}`),
     "/resume-builder/templates",

@@ -24,6 +24,7 @@ const Page = () => (
       kicker="Examples"
       title="Cover letters that do not repeat the resume"
       lede="Two situations, two letters. One is for someone who has shipped a product. One is for someone whose proof is an internship and a project."
+      advertise
     >
       <ul className="grid gap-4">
         {coverExamples.map((page) => (

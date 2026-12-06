@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { AdsProvider } from "@/components/ads/ads-provider";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { adsenseClientId, googleSiteVerification } from "@/lib/public-config";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -25,6 +28,13 @@ export const metadata: Metadata = {
     siteName: "Kitlume",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "kitlume. — Your next big move starts here",
+    description: site.description,
+  },
+  ...(googleSiteVerification ? { verification: { google: googleSiteVerification } } : {}),
+  ...(adsenseClientId ? { other: { "google-adsense-account": adsenseClientId } } : {}),
 };
 
 const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => (
@@ -36,11 +46,14 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => (
       >
         Skip to content
       </a>
-      <SiteHeader />
-      <main id="content" className="flex-1">
-        {children}
-      </main>
-      <SiteFooter />
+      <GoogleAnalytics />
+      <AdsProvider>
+        <SiteHeader />
+        <main id="content" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+      </AdsProvider>
     </body>
   </html>
 );

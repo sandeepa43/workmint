@@ -26,5 +26,10 @@ export const pageMetadata = ({
     url: absoluteUrl(path),
     siteName: site.name,
   },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
   robots: index ? { index: true, follow: true } : { index: false, follow: false },
 });

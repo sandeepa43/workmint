@@ -34,7 +34,7 @@ const Page = async ({ params }: { params: Promise<Params> }) => {
   return (
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <ArticleLayout crumbs={crumbs} kicker="Resume template" title={page.title} lede={page.description}>
+      <ArticleLayout crumbs={crumbs} kicker="Resume template" title={page.title} lede={page.description} advertise>
         <div className="overflow-x-auto rounded-2xl border border-line bg-paper-deep p-4">
           <ResumeDocument profile={demoProfile} template={page.template} />
         </div>

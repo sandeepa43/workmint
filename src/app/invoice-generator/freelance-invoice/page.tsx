@@ -22,6 +22,7 @@ const Page = () => (
       kicker="Freelancing"
       title="A freelance invoice is a request to be paid"
       lede="The client’s accounts person should be able to pay it without writing back to ask who you are or what the line means."
+      advertise
     >
       <Notes
         items={[

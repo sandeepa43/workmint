@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 const Page = () => (
   <>
     <JsonLd data={breadcrumbSchema(crumbs)} />
-    <ArticleLayout crumbs={crumbs} kicker="Templates" title="Starting points, not a pile of duplicates." lede="Each template opens a real tool. The pages explain when to use them.">
+    <ArticleLayout crumbs={crumbs} kicker="Templates" title="Starting points, not a pile of duplicates." lede="Each template opens a real tool. The pages explain when to use them." advertise>
     <ul className="grid gap-4 md:grid-cols-3">
       {[
         { href: "/resume-builder/templates", title: "Resumes", body: "ATS-friendly, modern, and professional. All single column." },

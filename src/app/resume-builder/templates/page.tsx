@@ -24,6 +24,7 @@ const Page = () => (
       kicker="Templates"
       title="Resume templates that stay in one column"
       lede="Three layouts. The words do not change when you switch. Pick the one that fits the length of the career, then edit it in the builder."
+      advertise
     >
       <ul className="grid gap-4">
         {resumeTemplatePages.map((page) => (

@@ -1,3 +1,4 @@
+import { AdSlot } from "@/components/ads/ad-slot";
 import type { Crumb, Faq, Step } from "@/lib/schema";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -63,16 +64,7 @@ export const FAQSection = ({ faqs }: { faqs: Faq[] }) => {
   );
 };
 
-export const AdSlot = ({ placement }: { placement: "below-tool" | "between-sections" }) => {
-  if (process.env.NEXT_PUBLIC_ADS_ENABLED !== "true") return null;
-  return (
-    <aside
-      className="no-print mt-10 min-h-28 rounded-2xl border border-dashed border-line bg-card"
-      data-ad-placement={placement}
-      aria-label="Advertisement"
-    />
-  );
-};
+export { AdSlot };
 
 export const Notes = ({ items }: { items: readonly string[] }) => (
   <ul className="list-disc space-y-2 pl-5 text-moss">
@@ -99,12 +91,14 @@ export const ArticleLayout = ({
   kicker,
   title,
   lede,
+  advertise = false,
   children,
 }: {
   crumbs: Crumb[];
   kicker?: string;
   title: string;
   lede: string;
+  advertise?: boolean;
   children: ReactNode;
 }) => (
   <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
@@ -113,5 +107,6 @@ export const ArticleLayout = ({
     <h1 className="mt-2 font-display text-4xl leading-tight font-extrabold tracking-tight text-ink sm:text-5xl">{title}</h1>
     <p className="mt-4 text-lg leading-8 text-moss">{lede}</p>
     <div className="mt-8">{children}</div>
+    {advertise ? <AdSlot /> : null}
   </article>
 );

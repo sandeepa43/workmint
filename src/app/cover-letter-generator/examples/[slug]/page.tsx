@@ -32,7 +32,7 @@ const Page = async ({ params }: { params: Promise<Params> }) => {
   return (
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <ArticleLayout crumbs={crumbs} kicker="Cover letter example" title={page.title} lede={page.description}>
+      <ArticleLayout crumbs={crumbs} kicker="Cover letter example" title={page.title} lede={page.description} advertise>
         <pre className="overflow-auto rounded-2xl border border-line bg-card p-5 font-sans text-sm leading-7 whitespace-pre-wrap text-ink">{page.letter}</pre>
         <h2 className="mt-8 text-2xl font-bold tracking-tight text-ink">Why it is written this way</h2>
         <div className="mt-3">

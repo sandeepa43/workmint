@@ -32,7 +32,7 @@ const Page = async ({ params }: { params: Promise<Params> }) => {
   return (
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <ArticleLayout crumbs={crumbs} kicker="Cold email" title={page.title} lede={page.description}>
+      <ArticleLayout crumbs={crumbs} kicker="Cold email" title={page.title} lede={page.description} advertise>
         <p className="text-sm font-semibold text-ink">Subject</p>
         <p className="mt-1 text-moss">{page.subject}</p>
         <pre className="mt-4 overflow-auto rounded-2xl border border-line bg-card p-5 font-sans text-sm leading-7 whitespace-pre-wrap text-ink">{page.body}</pre>
