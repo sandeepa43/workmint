@@ -17,7 +17,7 @@ const lanes: Array<{ id: Lane; label: string }> = [
 ];
 
 const spotlight: Array<{ href: string; open?: string; lane: Exclude<Lane, "all">; tag: string; title: string; blurb: string }> = [
-  { href: "/resume-builder", open: "/resume-builder/start", lane: "career", tag: "Career", title: "Resume builder", blurb: "Choose a template, then download a PDF." },
+  { href: "/resume-builder", lane: "career", tag: "Career", title: "Resume builder", blurb: "Choose a template, then download a PDF." },
   { href: "/cover-letter-generator", lane: "career", tag: "Career", title: "Cover letter", blurb: "Make your next application personal." },
   { href: "/cold-email-templates", lane: "outreach", tag: "Outreach", title: "Cold email templates", blurb: "Start meaningful conversations." },
   { href: "/invoice-generator", lane: "freelancing", tag: "Freelance", title: "Invoice generator", blurb: "Get paid with professional invoices." },
@@ -100,7 +100,7 @@ export const HomePage = () => {
           Your next big move starts here.
         </h1>
         <p className="mt-4 text-base text-moss sm:text-lg">Create, apply, connect and grow — all in one place.</p>
-        <Link href="/resume-builder/start" className="mt-6 inline-flex rounded-lg bg-mint px-5 py-3 text-sm font-semibold text-white hover:bg-mint-deep">
+        <Link href="/resume-builder" className="mt-6 inline-flex rounded-lg bg-mint px-5 py-3 text-sm font-semibold text-white hover:bg-mint-deep">
           Build a resume
         </Link>
         <div className="mt-6 flex max-w-2xl flex-col gap-2 sm:flex-row">

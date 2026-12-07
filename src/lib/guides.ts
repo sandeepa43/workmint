@@ -30,10 +30,10 @@ const finance = { name: "Finance", href: "/tools" };
 export const guides = {
   resume: {
     path: "/resume-builder",
-    title: "Free ATS resume builder without signup",
-    description: "Create an ATS-friendly resume or CV online and download a text PDF. No signup and no watermark.",
+    title: "Free resume builder online",
+    description: "Free resume builder and online resume creator. Choose a template and download a PDF. No signup and no watermark.",
     kicker: "Career tools",
-    lede: "Create a professional resume and download it as a PDF. No sign-up required. The file is text, so a parser can read it.",
+    lede: "Choose a template, then download a PDF. No signup. The file is text, so a parser can read it.",
     crumbs: trail(career, "Resume builder", "/resume-builder"),
     howTitle: "How to create an ATS-friendly resume",
     links: [
@@ -51,6 +51,7 @@ export const guides = {
     faqs: [
       { question: "What is an ATS-friendly resume?", answer: "A resume an applicant tracking system can parse as text. Kitlume uses one column, ordinary headings, and no tables, icons, or skill bars." },
       { question: "Can I download my resume for free?", answer: "Yes. The PDF comes from your browser’s print dialog. This version has no account, no watermark, and no charge after you finish." },
+      { question: "Is this a free online resume builder?", answer: "Yes. You pick a template on this page, fill in the resume, and download a PDF. There is no account and no watermark." },
       { question: "Will this score get me an interview?", answer: "No. The builder makes a readable file. The ATS checker only measures overlap with a job description you paste. A person still decides." },
       { question: "Can I upload a resume I already have?", answer: "Yes. Upload a PDF, DOCX, or TXT file, or import a LinkedIn profile export. Both are read in the browser. A scanned image has no text to copy." },
     ],

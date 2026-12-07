@@ -5,11 +5,11 @@ import { ResumeDocument } from "@/components/resume/templates";
 import { useHydratedStores } from "@/components/use-hydrated";
 import { importIsUseful, parseResumeText } from "@/lib/parse-resume";
 import { emptyProfile, type Profile } from "@/lib/profile";
-import { resumeTemplates, type ResumeTemplateId } from "@/lib/resume";
+import { isResumeTemplate, resumeTemplates, type ResumeTemplateId } from "@/lib/resume";
 import { readDocumentText } from "@/lib/read-document";
 import { useDraftsStore } from "@/stores/drafts-store";
 import { useProfileStore } from "@/stores/profile-store";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 type StepId = "template" | "existing" | "upload" | "role" | "linkedin";
@@ -80,6 +80,7 @@ const Progress = ({ step }: { step: StepId }) => {
 export const ResumeStart = () => {
   const hydrated = useHydratedStores();
   const router = useRouter();
+  const params = useSearchParams();
   const profile = useProfileStore((state) => state.profile);
   const customized = useProfileStore((state) => state.customized);
   const setProfile = useProfileStore((state) => state.setProfile);
@@ -102,6 +103,12 @@ export const ResumeStart = () => {
     if (linkedInNotice) setStep("linkedin");
   }, [linkedInNotice]);
 
+  useEffect(() => {
+    if (!hydrated) return;
+    const next = params.get("template");
+    if (isResumeTemplate(next)) setResumeTemplate(next);
+  }, [hydrated, params, setResumeTemplate]);
+
   const baseProfile = () => {
     if (uploaded) return profile;
     if (fresh || !customized) return emptyProfile();
@@ -112,7 +119,7 @@ export const ResumeStart = () => {
     const headline = nextProfile.headline.trim() || role.trim();
     setProfile({ ...nextProfile, headline });
     setResumeTemplate(nextTemplate);
-    router.push("/resume-builder");
+    router.push("/resume-builder/edit");
   };
 
   const handleBack = () => {
@@ -292,9 +299,8 @@ export const ResumeStart = () => {
 
       {step === "template" ? (
         <section className="mt-10">
-          <p className="text-center text-xs font-semibold tracking-[0.16em] text-mint uppercase">Resume builder</p>
-          <h1 className="mt-3 text-center font-display text-3xl font-extrabold tracking-tight text-ink">Choose a template</h1>
-          <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-moss">Classic, Modern, and Compact are all here. One column, ordinary headings, no tables or icons.</p>
+          <h1 className="text-center font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">Free resume builder</h1>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-base text-moss sm:text-lg">Choose a template, then download a PDF. Classic, Modern, and Compact are all here. No signup.</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-3">
             {resumeTemplates.map((item) => {
               const selected = template === item.id;

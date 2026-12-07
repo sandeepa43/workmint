@@ -48,7 +48,7 @@ export const ResumeBuilder = () => {
             : "You are looking at sample details for Asha Menon, so the page is not empty. Replace them with yours."}
         </p>
         <div className="flex gap-2">
-          <Link href="/resume-builder/start" className="inline-flex items-center rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-ink hover:border-ink">
+          <Link href="/resume-builder" className="inline-flex items-center rounded-lg border border-line bg-card px-4 py-2 text-sm font-semibold text-ink hover:border-ink">
             New resume
           </Link>
           {customized ? (

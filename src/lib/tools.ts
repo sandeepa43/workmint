@@ -13,9 +13,9 @@ export const tools: Tool[] = [
     href: "/resume-builder",
     name: "Resume Builder",
     outcome: "Create ATS-friendly resumes",
-    description: "Three single-column templates, a live preview, and a text PDF with no watermark and no account.",
+    description: "Free resume builder and online resume creator. Choose a template and download a PDF with no watermark.",
     category: "Resume & career",
-    keywords: "cv curriculum vitae ats template fresher",
+    keywords: "resume builder free free resume builder resume creator online cv maker ats template fresher",
     featured: true,
   },
   {
