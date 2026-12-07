@@ -31,13 +31,14 @@ export const guides = {
   resume: {
     path: "/resume-builder",
     title: "Free ATS resume builder without signup",
-    description: "Create an ATS-friendly resume in a single column and download a text PDF. No account and no watermark.",
+    description: "Create an ATS-friendly resume or CV online and download a text PDF. No signup and no watermark.",
     kicker: "Career tools",
     lede: "Create a professional resume and download it as a PDF. No sign-up required. The file is text, so a parser can read it.",
     crumbs: trail(career, "Resume builder", "/resume-builder"),
     howTitle: "How to create an ATS-friendly resume",
     links: [
       { href: "/resume-builder/templates", label: "Resume templates" },
+      { href: "/resume-builder/templates/one-page", label: "One page resume" },
       { href: "/resume-builder/examples", label: "Resume examples" },
       { href: "/blog/ats-friendly-resume", label: "How an ATS reads a resume" },
     ],
@@ -59,7 +60,7 @@ export const guides = {
   cover: {
     path: "/cover-letter-generator",
     title: "Free cover letter generator",
-    description: "Draft a cover letter from your profile, the role, and the company. Edit every sentence before you send it.",
+    description: "Draft a cover letter for a job application, including examples for a fresher and for someone with experience. Edit every sentence. No signup.",
     kicker: "Career tools",
     lede: "A letter should prove you can do this job, not announce that you are excited. Start from your profile, then rewrite anything that does not sound like you.",
     crumbs: trail(career, "Cover letter", "/cover-letter-generator"),
@@ -84,7 +85,7 @@ export const guides = {
   },
   ats: {
     path: "/ats-checker",
-    title: "Is your resume easy to read?",
+    title: "Free ATS resume checker",
     description: "Upload a resume and see which sections, contact details, and keywords a parser can find. The score is not an interview prediction.",
     kicker: "Career tools",
     lede: "Upload a PDF or DOCX. The checker reads the text and scores sections, contact details, and numbers in your lines. Add a job description when you want keyword overlap.",

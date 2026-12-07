@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "Free career tools for resumes, letters, and invoices",
-  description: "Build an ATS-friendly resume, a cover letter, a cold email, and an invoice in the browser. Free, no account, and the documents stay on your device.",
+  title: "Free ATS resume builder and career tools",
+  description: "Create a resume, cover letter, invoice, and cold email in the browser. Free, no signup, and the documents stay on your device.",
   path: "/",
 });
 

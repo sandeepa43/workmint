@@ -4,7 +4,7 @@ import { AdsProvider } from "@/components/ads/ads-provider";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { adsenseClientId, googleSiteVerification } from "@/lib/public-config";
+import { adsenseClientId, bingSiteVerification, googleSiteVerification } from "@/lib/public-config";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -33,7 +33,14 @@ export const metadata: Metadata = {
     title: "kitlume. — Your next big move starts here",
     description: site.description,
   },
-  ...(googleSiteVerification ? { verification: { google: googleSiteVerification } } : {}),
+  ...(googleSiteVerification || bingSiteVerification
+    ? {
+        verification: {
+          ...(googleSiteVerification ? { google: googleSiteVerification } : {}),
+          ...(bingSiteVerification ? { other: { "msvalidate.01": bingSiteVerification } } : {}),
+        },
+      }
+    : {}),
   ...(adsenseClientId ? { other: { "google-adsense-account": adsenseClientId } } : {}),
 };
 

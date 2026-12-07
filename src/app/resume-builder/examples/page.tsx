@@ -12,7 +12,7 @@ const crumbs = [
 
 export const metadata = pageMetadata({
   title: "Resume examples by role",
-  description: "Resume examples for a frontend developer, a software engineer, and a fresher. Each one is a different career, not a swapped name.",
+  description: "Resume examples for a frontend developer, a software engineer, and a fresher or student. Each one is a different career, not a swapped job title.",
   path: "/resume-builder/examples",
 });
 

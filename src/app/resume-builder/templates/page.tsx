@@ -11,8 +11,8 @@ const crumbs = [
 ];
 
 export const metadata = pageMetadata({
-  title: "ATS-friendly resume templates",
-  description: "Classic, modern, and professional resume templates. All single column, all real text, none of them a picture.",
+  title: "Free resume templates",
+  description: "ATS-friendly, modern, professional, and one-page resume templates. All single column, all real text, and free to download as a PDF.",
   path: "/resume-builder/templates",
 });
 
@@ -23,7 +23,7 @@ const Page = () => (
       crumbs={crumbs}
       kicker="Templates"
       title="Resume templates that stay in one column"
-      lede="Three layouts. The words do not change when you switch. Pick the one that fits the length of the career, then edit it in the builder."
+      lede="Each page uses one of the three layouts in the builder. The words do not change when you switch. Pick the one that fits the length of the career, then edit it."
       advertise
     >
       <ul className="grid gap-4">

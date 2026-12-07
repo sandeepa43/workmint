@@ -35,6 +35,14 @@ export const resumeTemplatePages: ResumeTemplatePage[] = [
     when: "Use this when you have more than two relevant roles and the classic layout is pushing a weak bullet onto page two.",
     avoid: "Do not keep every job since college just because the type is smaller. Cut the roles that do not support this application.",
   },
+  {
+    slug: "one-page",
+    template: "classic",
+    title: "One page resume template",
+    description: "Keep a resume to one page by cutting weak lines. Classic is the layout. Compact is the fallback when a second relevant role still will not fit.",
+    when: "Use this when you are a fresher, a student, or you have one role that matters. A one-page resume is an editing choice, not a fourth design.",
+    avoid: "Do not shrink the type into an image to force the page. If two relevant roles remain after you cut, switch to Compact instead of hiding the second one.",
+  },
 ];
 
 const base = (profile: Omit<Profile, never>): Profile => profile;
@@ -52,8 +60,8 @@ export type ResumeExample = {
 export const resumeExamples: ResumeExample[] = [
   {
     slug: "frontend-developer",
-    title: "ATS-friendly resume example for a frontend developer",
-    description: "A React and TypeScript resume that names the interface, the constraint, and the result. Written for a person who already has the job title.",
+    title: "Frontend developer resume example",
+    description: "A frontend and React developer resume in TypeScript. It names the interface, the constraint, and the result, for someone who already has the job title.",
     template: "modern",
     why: "Frontend postings search for the library and the outcome. This example puts React and TypeScript in the skills line and again inside a bullet where they were used. It does not list every CSS property.",
     notes: [
@@ -111,7 +119,7 @@ export const resumeExamples: ResumeExample[] = [
   },
   {
     slug: "software-engineer",
-    title: "Resume example for a software engineer",
+    title: "Software engineer resume example",
     description: "A software engineer resume that shows services, data, and the user-facing result. Not a list of every language on the laptop.",
     template: "classic",
     why: "“Software engineer” is a broad search. This example picks a domain, payments, and shows both the API and the failure the team stopped. The skills line is short on purpose.",
@@ -165,8 +173,8 @@ export const resumeExamples: ResumeExample[] = [
   },
   {
     slug: "fresher",
-    title: "Resume example for a fresher",
-    description: "A fresher resume that uses projects and an internship instead of invented job history. One page, specific tools, no objective statement.",
+    title: "Resume format for freshers and students",
+    description: "A fresher resume that uses a project and an internship instead of invented job history. One page, specific tools, no objective statement.",
     template: "classic",
     why: "A first resume fails when it pretends to be a senior one. This example leads with a project that has a user, then an internship, then education. It does not say “seeking a challenging role”.",
     notes: [
