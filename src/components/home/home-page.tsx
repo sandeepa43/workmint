@@ -20,7 +20,7 @@ const spotlight: Array<{ href: string; open?: string; lane: Exclude<Lane, "all">
   { href: "/resume-builder", lane: "career", tag: "Career", title: "Resume builder", blurb: "Choose a template, then download a PDF." },
   { href: "/cover-letter-generator", lane: "career", tag: "Career", title: "Cover letter", blurb: "Make your next application personal." },
   { href: "/cold-email-templates", lane: "outreach", tag: "Outreach", title: "Cold email templates", blurb: "Start meaningful conversations." },
-  { href: "/invoice-generator", lane: "freelancing", tag: "Freelance", title: "Invoice generator", blurb: "Get paid with professional invoices." },
+  { href: "/invoice-generator", lane: "freelancing", tag: "Freelance", title: "Free invoice generator", blurb: "Create an invoice and download a PDF." },
   { href: "/ats-checker", lane: "career", tag: "Career", title: "ATS checker", blurb: "Understand how your resume matches." },
   { href: "/salary-calculator", lane: "finance", tag: "Finance", title: "Salary calculator", blurb: "Know what your next offer is worth." },
 ];

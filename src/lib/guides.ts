@@ -109,7 +109,7 @@ export const guides = {
   },
   invoice: {
     path: "/invoice-generator",
-    title: "Free invoice generator online",
+    title: "Free invoice generator",
     description: "Free invoice generator and invoice creator. Make a professional invoice online and download a PDF. No signup and no watermark.",
     kicker: "Freelancing",
     lede: "A free invoice creator. Fill in the invoice below, then download a PDF. Nothing is uploaded.",
