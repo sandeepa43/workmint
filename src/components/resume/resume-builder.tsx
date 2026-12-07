@@ -64,8 +64,7 @@ export const ResumeBuilder = () => {
       </div>
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)]">
         <div className="no-print">
-          <ImportDetails onApply={setProfile} />
-          <fieldset className="mt-6">
+          <fieldset>
             <legend className="text-sm font-medium text-ink">Template</legend>
             <div className="mt-2 grid gap-2">
               {resumeTemplates.map((item) => (
@@ -88,6 +87,9 @@ export const ResumeBuilder = () => {
               ))}
             </div>
           </fieldset>
+          <div className="mt-6">
+            <ImportDetails onApply={setProfile} />
+          </div>
           <div className="mt-8">
             <ProfileFields profile={profile} onChange={setProfile} />
           </div>

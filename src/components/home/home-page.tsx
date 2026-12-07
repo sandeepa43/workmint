@@ -16,8 +16,8 @@ const lanes: Array<{ id: Lane; label: string }> = [
   { id: "finance", label: "Finance" },
 ];
 
-const spotlight: Array<{ href: string; lane: Exclude<Lane, "all">; tag: string; title: string; blurb: string }> = [
-  { href: "/resume-builder/start", lane: "career", tag: "Career", title: "Resume builder", blurb: "Create a resume that gets noticed." },
+const spotlight: Array<{ href: string; open?: string; lane: Exclude<Lane, "all">; tag: string; title: string; blurb: string }> = [
+  { href: "/resume-builder", open: "/resume-builder/start", lane: "career", tag: "Career", title: "Resume builder", blurb: "Choose a template, then download a PDF." },
   { href: "/cover-letter-generator", lane: "career", tag: "Career", title: "Cover letter", blurb: "Make your next application personal." },
   { href: "/cold-email-templates", lane: "outreach", tag: "Outreach", title: "Cold email templates", blurb: "Start meaningful conversations." },
   { href: "/invoice-generator", lane: "freelancing", tag: "Freelance", title: "Invoice generator", blurb: "Get paid with professional invoices." },
@@ -34,24 +34,24 @@ const extraLanes: Record<string, { lane: Exclude<Lane, "all">; tag: string }> = 
   "/email-signature": { lane: "outreach", tag: "Outreach" },
 };
 
-type Card = { href: string; name: string; blurb: string; lane: Exclude<Lane, "all">; tag: string };
+type Card = { href: string; match: string; name: string; blurb: string; lane: Exclude<Lane, "all">; tag: string };
 
 const cards: Card[] = [
   ...spotlight.flatMap((item) => {
     const tool = tools.find((entry) => entry.href === item.href);
     if (!tool) return [];
-    return [{ href: tool.href, name: item.title, blurb: item.blurb, lane: item.lane, tag: item.tag }];
+    return [{ href: item.open ?? tool.href, match: tool.href, name: item.title, blurb: item.blurb, lane: item.lane, tag: item.tag }];
   }),
   ...tools.flatMap((tool) => {
     const extra = extraLanes[tool.href];
     if (!extra) return [];
-    return [{ href: tool.href, name: tool.name, blurb: tool.outcome, lane: extra.lane, tag: extra.tag }];
+    return [{ href: tool.href, match: tool.href, name: tool.name, blurb: tool.outcome, lane: extra.lane, tag: extra.tag }];
   }),
 ];
 
 const matchesQuery = (card: Card, query: string) => {
   if (!query.trim()) return true;
-  const found = filterTools(query).some((entry: Tool) => entry.href === card.href);
+  const found = filterTools(query).some((entry: Tool) => entry.href === card.match);
   if (found) return true;
   return `${card.name} ${card.blurb} ${card.tag}`.toLowerCase().includes(query.trim().toLowerCase());
 };
@@ -100,7 +100,10 @@ export const HomePage = () => {
           Your next big move starts here.
         </h1>
         <p className="mt-4 text-base text-moss sm:text-lg">Create, apply, connect and grow — all in one place.</p>
-        <div className="mt-8 flex max-w-2xl flex-col gap-2 sm:flex-row">
+        <Link href="/resume-builder/start" className="mt-6 inline-flex rounded-lg bg-mint px-5 py-3 text-sm font-semibold text-white hover:bg-mint-deep">
+          Build a resume
+        </Link>
+        <div className="mt-6 flex max-w-2xl flex-col gap-2 sm:flex-row">
           <label htmlFor="tool-search" className="sr-only">
             Search for a tool, template or resource
           </label>

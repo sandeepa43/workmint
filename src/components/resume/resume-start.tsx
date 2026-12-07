@@ -12,19 +12,17 @@ import { useProfileStore } from "@/stores/profile-store";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-type StepId = "welcome" | "existing" | "upload" | "role" | "goal" | "template" | "linkedin";
+type StepId = "template" | "existing" | "upload" | "role" | "linkedin";
 
 const progressSteps: Array<{ id: StepId; label: string }> = [
+  { id: "template", label: "Template" },
   { id: "existing", label: "Resume" },
   { id: "role", label: "Role" },
-  { id: "goal", label: "Goal" },
-  { id: "template", label: "Template" },
   { id: "linkedin", label: "LinkedIn" },
 ];
 
 const progressIndex = (step: StepId) => {
-  if (step === "welcome") return -1;
-  if (step === "upload") return 0;
+  if (step === "upload") return 1;
   return progressSteps.findIndex((item) => item.id === step);
 };
 
@@ -88,7 +86,7 @@ export const ResumeStart = () => {
   const startBlank = useProfileStore((state) => state.startBlank);
   const template = useDraftsStore((state) => state.resumeTemplate);
   const setResumeTemplate = useDraftsStore((state) => state.setResumeTemplate);
-  const [step, setStep] = useState<StepId>("welcome");
+  const [step, setStep] = useState<StepId>("template");
   const [role, setRole] = useState("");
   const [uploaded, setUploaded] = useState(false);
   const [fresh, setFresh] = useState(false);
@@ -119,11 +117,9 @@ export const ResumeStart = () => {
 
   const handleBack = () => {
     if (step === "upload") setStep("existing");
+    else if (step === "existing") setStep("template");
     else if (step === "role") setStep(uploaded ? "upload" : "existing");
-    else if (step === "goal") setStep("role");
-    else if (step === "template") setStep("goal");
-    else if (step === "linkedin") setStep("template");
-    else if (step === "existing") setStep("welcome");
+    else if (step === "linkedin") setStep("role");
   };
 
   const handleNoResume = () => {
@@ -201,7 +197,7 @@ export const ResumeStart = () => {
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-5xl flex-col px-4 py-8 sm:px-6">
       <div className="flex items-center justify-between">
-        {step === "welcome" ? (
+        {step === "template" ? (
           <span />
         ) : (
           <button type="button" onClick={handleBack} className="rounded-lg px-2 py-1 text-sm font-semibold text-moss hover:text-ink" aria-label="Back">
@@ -211,17 +207,6 @@ export const ResumeStart = () => {
         <Progress step={step} />
         <span className="w-8" />
       </div>
-
-      {step === "welcome" ? (
-        <section className="mx-auto mt-16 max-w-xl text-center">
-          <p className="text-xs font-semibold tracking-[0.16em] text-mint uppercase">Resume builder</p>
-          <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-ink">Let’s build your resume.</h1>
-          <p className="mt-3 text-base text-moss">A few questions, then the editor. Nothing is uploaded, and there is no account.</p>
-          <button type="button" onClick={() => setStep("existing")} className="mt-8 rounded-lg bg-mint px-6 py-3 text-sm font-semibold text-white hover:bg-mint-deep">
-            Start
-          </button>
-        </section>
-      ) : null}
 
       {step === "existing" ? (
         <section className="mx-auto mt-16 max-w-xl text-center">
@@ -282,7 +267,7 @@ export const ResumeStart = () => {
             className="mt-8 flex flex-col gap-3 sm:flex-row"
             onSubmit={(event) => {
               event.preventDefault();
-              setStep("goal");
+              setStep("linkedin");
             }}
           >
             <label htmlFor="target-role" className="sr-only">
@@ -299,43 +284,17 @@ export const ResumeStart = () => {
               Next
             </button>
           </form>
-          <button type="button" onClick={() => setStep("goal")} className="mt-4 text-sm font-semibold text-moss hover:text-ink">
+          <button type="button" onClick={() => setStep("linkedin")} className="mt-4 text-sm font-semibold text-moss hover:text-ink">
             Skip this step
           </button>
         </section>
       ) : null}
 
-      {step === "goal" ? (
-        <section className="mx-auto mt-16 max-w-xl text-center">
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">What should this resume do first?</h1>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Choice
-              tone="mint"
-              onClick={() => {
-                setResumeTemplate("modern");
-                setStep("template");
-              }}
-            >
-              Stand out
-            </Choice>
-            <Choice
-              tone="ink"
-              onClick={() => {
-                setResumeTemplate("classic");
-                setStep("template");
-              }}
-            >
-              Pass an ATS
-            </Choice>
-          </div>
-          <p className="mt-4 text-sm text-moss">Both stay one column of real text. You can change the template on the next step.</p>
-        </section>
-      ) : null}
-
       {step === "template" ? (
         <section className="mt-10">
-          <h1 className="text-center font-display text-3xl font-extrabold tracking-tight text-ink">Pick a template. You can change it later.</h1>
-          <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-moss">One column, ordinary headings, no tables or icons. A parser can read the file.</p>
+          <p className="text-center text-xs font-semibold tracking-[0.16em] text-mint uppercase">Resume builder</p>
+          <h1 className="mt-3 text-center font-display text-3xl font-extrabold tracking-tight text-ink">Choose a template</h1>
+          <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-moss">Classic, Modern, and Compact are all here. One column, ordinary headings, no tables or icons.</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-3">
             {resumeTemplates.map((item) => {
               const selected = template === item.id;
@@ -360,7 +319,7 @@ export const ResumeStart = () => {
             })}
           </ul>
           <div className="mt-6 text-center">
-            <button type="button" onClick={() => setStep("linkedin")} className="rounded-lg bg-mint px-6 py-2.5 text-sm font-semibold text-white hover:bg-mint-deep">
+            <button type="button" onClick={() => setStep("existing")} className="rounded-lg bg-mint px-6 py-2.5 text-sm font-semibold text-white hover:bg-mint-deep">
               Use this template
             </button>
           </div>
