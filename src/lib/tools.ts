@@ -40,9 +40,9 @@ export const tools: Tool[] = [
     href: "/invoice-generator",
     name: "Invoice Generator",
     outcome: "Professional invoices",
-    description: "Invoices and quotations with line items, tax, and a PDF. Your file is not watermarked.",
+    description: "Free invoice generator and invoice creator. Line items, tax, and a PDF with no watermark.",
     category: "Freelancing",
-    keywords: "bill quotation gst freelancer receipt",
+    keywords: "free invoice generator invoice creator online maker bill quotation gst freelancer receipt",
     featured: true,
   },
   {

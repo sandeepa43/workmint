@@ -108,10 +108,10 @@ export const guides = {
   },
   invoice: {
     path: "/invoice-generator",
-    title: "Free freelance invoice generator",
-    description: "Create a freelance invoice or quotation, in INR or another currency, and download a PDF with no watermark.",
+    title: "Free invoice generator online",
+    description: "Free invoice generator and invoice creator. Make a professional invoice online and download a PDF. No signup and no watermark.",
     kicker: "Freelancing",
-    lede: "Ask to be paid with a document a client can process. Add GST only when you are registered and you actually charge it.",
+    lede: "A free invoice creator. Fill in the invoice below, then download a PDF. Nothing is uploaded.",
     crumbs: trail(freelance, "Invoice generator", "/invoice-generator"),
     howTitle: "How to send an invoice a client can pay",
     links: [
@@ -129,6 +129,7 @@ export const guides = {
       { question: "Is this a GST filing tool?", answer: "No. It prints an invoice or a quotation. It does not file returns and it does not decide whether you must register." },
       { question: "Can I invoice a client outside India?", answer: "Yes. Switch the currency to USD, EUR, or GBP and leave Indian tax off unless your situation requires it." },
       { question: "Will the PDF have a watermark?", answer: "No. The basic invoice is yours." },
+      { question: "Is this a free invoice creator?", answer: "Yes. You create the invoice on this page and download a PDF. There is no account, and the PDF has no watermark." },
     ],
     related: ["/salary-calculator", "/cold-email-templates", "/portfolio-builder"],
     index: true,

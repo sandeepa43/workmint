@@ -12,10 +12,12 @@ import type { ReactNode } from "react";
 export const ToolShell = ({
   guide,
   title,
+  compact = false,
   children,
 }: {
   guide: ToolGuide;
   title?: string;
+  compact?: boolean;
   children: ReactNode;
 }) => {
   const heading = title ?? guide.title;
@@ -41,9 +43,9 @@ export const ToolShell = ({
       ))}
       <Breadcrumbs items={[...guide.crumbs]} />
       <header className="no-print mt-6 max-w-3xl">
-        <p className="text-sm font-medium text-mint">{guide.kicker}</p>
+        {compact ? null : <p className="text-sm font-medium text-mint">{guide.kicker}</p>}
         <h1 className="mt-2 font-display text-4xl leading-tight font-extrabold tracking-tight text-ink sm:text-5xl">{heading}</h1>
-        <p className="mt-3 text-lg leading-8 text-moss">{guide.lede}</p>
+        <p className={compact ? "mt-2 text-base text-moss sm:text-lg" : "mt-3 text-lg leading-8 text-moss"}>{guide.lede}</p>
         {guide.links.length ? (
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
             {guide.links.map((link) => (

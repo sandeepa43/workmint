@@ -39,7 +39,12 @@ export const TextArea = ({ className, ...props }: TextareaHTMLAttributes<HTMLTex
 );
 
 export const Select = ({ className, ...props }: SelectHTMLAttributes<HTMLSelectElement>) => (
-  <select className={cx(control, className)} {...props} />
+  <div className="relative">
+    <select className={cx(control, "appearance-none pr-10", className)} {...props} />
+    <svg viewBox="0 0 20 20" aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-moss">
+      <path d="M5.5 7.5 10 12l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  </div>
 );
 
 export const Field = ({
